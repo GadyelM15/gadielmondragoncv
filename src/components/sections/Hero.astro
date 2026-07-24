@@ -86,11 +86,48 @@ const printInfo = [
         }
       </footer>
     </div>
-    <figure>
+    <figure class="profile-photo">
       <img src={image} alt={name} />
     </figure>
   </div>
+
+  <!-- Fullscreen overlay for focused photo -->
+  <div class="photo-overlay" id="photo-overlay">
+    <img src={image} alt={name} class="overlay-img" />
+  </div>
 </Section>
+
+<script>
+  const figure = document.querySelector('.profile-photo') as HTMLElement;
+  const overlay = document.getElementById('photo-overlay') as HTMLElement;
+
+  function openOverlay() {
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Desktop: hover to open, mouse leave to close
+  figure.addEventListener('mouseenter', openOverlay);
+  overlay.addEventListener('mouseleave', closeOverlay);
+
+  // Mobile: click/tap to toggle
+  figure.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openOverlay();
+  });
+
+  overlay.addEventListener('click', closeOverlay);
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeOverlay();
+  });
+</script>
 
 <style>
   .container {
@@ -124,6 +161,54 @@ const printInfo = [
     object-fit: cover;
     width: 128px;
     border-radius: 16px;
+  }
+
+  .profile-photo {
+    cursor: pointer;
+  }
+
+  .profile-photo img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .profile-photo:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .photo-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+  }
+
+  .photo-overlay.active {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .photo-overlay .overlay-img {
+    width: 280px;
+    max-width: 80vw;
+    max-height: 80vh;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    transform: scale(0.8);
+    transition: transform 0.4s ease;
+  }
+
+  .photo-overlay.active .overlay-img {
+    transform: scale(1);
   }
 
   span {
@@ -173,7 +258,7 @@ const printInfo = [
       text-align: center;
     }
 
-    figure {
+    figure, .profile-photo {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -183,8 +268,12 @@ const printInfo = [
       text-wrap: balance;
     }
 
-    figure {
+    figure, .profile-photo {
       margin: 0 auto;
+    }
+
+    .photo-overlay .overlay-img {
+      width: 240px;
     }
   }
 </style>

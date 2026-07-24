@@ -91,6 +91,12 @@
   }],
   "certificates": [
     {
+      "name": "EF SET English Certificate",
+      "date": "2026-07-24",
+      "issuer": "EF SET",
+      "url": "https://cert.efset.org/en/DaW8iQ"
+    },
+    {
       "name": "Intensive English Program Course - Houston, Texas",
       "date": "2025-10-12",
       "issuer": "International English School",

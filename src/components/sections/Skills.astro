@@ -1,18 +1,115 @@
 ---
 import Section from "../Section.astro"
-import SkillsLogoLoop from "@/components/SkillsLogoLoop.jsx"
+import HTML from "@/icons/html.astro"
+import CSS from "@/icons/css.astro"
+import JavaScript from "@/icons/javascript.astro"
+import TypeScript from "@/icons/type.astro"
+import React from "@/icons/react.astro"
+import Node from "@/icons/node.astro"
+import SQL from "@/icons/sql.astro"
+import Git from "@/icons/git.astro"
+import GitHub from "@/icons/GitHub.astro"
+import Tailwind from "@/icons/tailwind.astro"
+import Next from "@/icons/next.astro"
+import { skills } from "@cv"
+import Swift from "@/icons/swift.astro"
+import SwiftUI from "@/icons/swiftui.astro"
+import Kotlin from "@/icons/kotlin.astro"
+import Flutter from "@/icons/flutter.astro"
+import Progress from "@/icons/progress.astro"
+import OpenEdge4GL from "@/icons/OpenEdge4GL.astro"
+import TortoiseGit from "@/icons/tortoise.astro"
+
+const SKILLS_ICONS: Record<string, any> = {
+  HTML,
+  CSS,
+  JavaScript,
+  TypeScript,
+  React,
+  Node,
+  SQL,
+  Git,
+  GitHub,
+  Next,
+  Tailwind,
+  Swift,
+  SwiftUI,
+  Kotlin,
+  Flutter,
+  Progress,
+  OpenEdge4GL,
+  TortoiseGit
+}
+
+const SKILL_CATEGORIES: Record<string, string[]> = {
+  Frontend: ["HTML", "CSS", "JavaScript", "Tailwind", "TypeScript", "React", "Astro"],
+  Backend: ["Node", "SQL", "OpenEdge4GL"],
+  "ERP/Databases": ["QAD", "Progress", "PostgreSQL"],
+  Tools: ["Git", "GitHub", "TortoiseGit"],
+}
+
+// Group skills by category
+const groupedSkills = Object.entries(SKILL_CATEGORIES).map(([category, skillNames]) => {
+  const categorySkills = skills.filter(skill => skillNames.includes(skill.name))
+  return { category, skills: categorySkills }
+}).filter(group => group.skills.length > 0)
 ---
 
 <Section title="Skills">
-  <div class="logo-loop-wrapper">
-    <SkillsLogoLoop client:visible />
-  </div>
+  {
+    groupedSkills.map(({ category, skills: categorySkills }) => (
+      <div class="skill-category">
+        <h3>{category}</h3>
+        <ul>
+          {
+            categorySkills.map(({ name }) => {
+              const iconName = name === "Next.js" ? "Next" : name
+              const Icon = SKILLS_ICONS[iconName]
+
+              return (
+                <li>
+                  {Icon && <Icon />} <span>{name}</span>
+                </li>
+              )
+            })
+          }
+        </ul>
+      </div>
+    ))
+  }
 </Section>
 
 <style>
-  .logo-loop-wrapper {
-    width: 100%;
-    overflow: hidden;
-    padding: 1rem 0;
+  .skill-category {
+    margin-bottom: 1.5rem;
+  }
+
+  .skill-category h3 {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+    /* text-transform: uppercase; */
+    /* making it italic */
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  ul {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  li {
+    align-items: center;
+    background: #eee;
+    border-radius: 6px;
+    color: black;
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 500;
+    gap: 4px;
+    padding: 0.2rem 0.6rem;
   }
 </style>

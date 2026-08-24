@@ -10,26 +10,42 @@ import Languages from "@/components/sections/Languages.astro"
 import Skills from "@/components/sections/Skills.astro"
 import KeyboardManager from "@/components/KeyboardManager.astro"
 
-import { basics } from "@cv"
 import Certificates from "@/components/sections/Certificates.astro"
+import cvEn from "../../cv.json"
+import { cvUi } from "@/i18n/cvUi"
+
+const lang = "en"
+const cv = cvEn
+const { basics } = cv
 const { name, label } = basics
+
+const labels = cvUi[lang]
+const switchHref = "/es"
 ---
 
-<Layout title={`Portfolio - ${name} - ${label}`}>
+<Layout title={`Portfolio - ${name} - ${label}`} basics={basics} lang={lang}>
+  <a class="language-switch" href={switchHref} aria-label={labels.switchAria}>
+    {labels.switchTo}
+  </a>
+
   <main id="pdf-content">
-    <Hero />
-    <About />
-    <Experience />
-    <Education />
-    <Projects />
-    <Certificates />
-    <Languages />
-    <Skills />
+    <Hero basics={cv.basics} labels={labels} />
+    <About summary={cv.basics.summary} title={labels.about} />
+    <Experience work={cv.work} title={labels.experience} presentLabel={labels.present} />
+    <Education education={cv.education} title={labels.education} presentLabel={labels.present} />
+    <Projects projects={cv.projects} title={labels.projects} />
+    <Certificates certificates={cv.certificates} title={labels.certificates} />
+    <Languages languages={cv.languages} title={labels.languages} />
+    <Skills skills={cv.skills} title={labels.skills} categories={labels.skillCategories} />
   </main>
 
   <!-- <button id="export-pdf-btn" class="export-btn">Export to PDF</button> -->
 
-  <KeyboardManager />
+  <KeyboardManager
+    basics={cv.basics}
+    toggleLanguageUrl={switchHref}
+    labels={labels}
+  />
 </Layout>
 
 <style>
@@ -37,6 +53,27 @@ const { name, label } = basics
     padding: 4rem;
     margin: auto;
     width: 100%;
+  }
+
+  .language-switch {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #222;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.8rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .language-switch:hover {
+    background: #f3f4f6;
+    border-color: #c8c8c8;
   }
 
   .export-btn {
@@ -61,6 +98,13 @@ const { name, label } = basics
   @media (width <= 700px) {
     main {
       padding: 2rem;
+      padding-top: 3.5rem;
+    }
+
+    .language-switch {
+      top: 0.75rem;
+      right: 0.75rem;
+      font-size: 0.75rem;
     }
 
     .export-btn {

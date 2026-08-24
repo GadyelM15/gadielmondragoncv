@@ -2,10 +2,23 @@
 import GitHub from "@/icons/GitHub.astro"
 import Section from "../Section.astro"
 
-import { projects } from "@cv"
+interface ProjectEntry {
+  url: string
+  description: string
+  name: string
+  isActive: boolean
+  github?: string
+}
+
+interface Props {
+  title: string
+  projects: ProjectEntry[]
+}
+
+const { title, projects } = Astro.props
 ---
 
-<Section title="Projects">
+<Section title={title}>
   <ul>
     {
       projects.map(

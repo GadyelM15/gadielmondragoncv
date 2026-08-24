@@ -1,8 +1,26 @@
 ---
 import Section from "../Section.astro"
-import { work } from "@cv"
 
-type WorkEntry = (typeof work)[number]
+interface WorkEntry {
+  name: string
+  url: string
+  location?: string
+  jobType?: string
+  position: string
+  startDate: string
+  endDate: string | null
+  summary: string
+  highlights: string[]
+}
+
+interface Props {
+  title: string
+  work: WorkEntry[]
+  presentLabel: string
+}
+
+const { title, work, presentLabel } = Astro.props
+
 interface CompanyGroup {
   name: string
   url: string
@@ -20,13 +38,13 @@ work.forEach((job) => {
 })
 
 const formatDate = (dateStr: string | null): string => {
-  if (!dateStr) return "Present"
+  if (!dateStr) return presentLabel
   const date = new Date(dateStr)
   return date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
 }
 ---
 
-<Section title="Work Experience">
+<Section title={title}>
   <ul>
     {
       companies.map(({ name, url, positions }) => {

@@ -1,16 +1,29 @@
 ---
 import Section from "../Section.astro"
 
-import { education } from "@cv"
+interface EducationEntry {
+  institution: string
+  startDate: string
+  endDate: string | null
+  area: string
+}
+
+interface Props {
+  title: string
+  education: EducationEntry[]
+  presentLabel: string
+}
+
+const { title, education, presentLabel } = Astro.props
 ---
 
-<Section title="Education">
+<Section title={title}>
   <ul>
     {
       education.map(({ institution, startDate, endDate, area }) => {
         const startYear = new Date(startDate).getFullYear()
         const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : "Present"
+          endDate != null ? new Date(endDate).getFullYear() : presentLabel
         const years = `${startYear} - ${endYear}`
 
         return (

@@ -11,7 +11,6 @@ import Git from "@/icons/git.astro"
 import GitHub from "@/icons/GitHub.astro"
 import Tailwind from "@/icons/tailwind.astro"
 import Next from "@/icons/next.astro"
-import { skills } from "@cv"
 import Swift from "@/icons/swift.astro"
 import SwiftUI from "@/icons/swiftui.astro"
 import Kotlin from "@/icons/kotlin.astro"
@@ -19,6 +18,25 @@ import Flutter from "@/icons/flutter.astro"
 import Progress from "@/icons/progress.astro"
 import OpenEdge4GL from "@/icons/OpenEdge4GL.astro"
 import TortoiseGit from "@/icons/tortoise.astro"
+
+interface SkillEntry {
+  name: string
+}
+
+interface SkillCategories {
+  frontend: string
+  backend: string
+  erpDatabases: string
+  tools: string
+}
+
+interface Props {
+  title: string
+  skills: SkillEntry[]
+  categories: SkillCategories
+}
+
+const { title, skills, categories } = Astro.props
 
 const SKILLS_ICONS: Record<string, any> = {
   HTML,
@@ -42,10 +60,10 @@ const SKILLS_ICONS: Record<string, any> = {
 }
 
 const SKILL_CATEGORIES: Record<string, string[]> = {
-  Frontend: ["HTML", "CSS", "JavaScript", "Tailwind", "TypeScript", "React", "Astro"],
-  Backend: ["Node", "SQL", "OpenEdge4GL"],
-  "ERP/Databases": ["QAD", "Progress", "PostgreSQL"],
-  Tools: ["Git", "GitHub", "TortoiseGit"],
+  [categories.frontend]: ["HTML", "CSS", "JavaScript", "Tailwind", "TypeScript", "React", "Astro"],
+  [categories.backend]: ["Node", "SQL", "OpenEdge4GL"],
+  [categories.erpDatabases]: ["QAD", "Progress", "PostgreSQL"],
+  [categories.tools]: ["Git", "GitHub", "TortoiseGit"],
 }
 
 // Group skills by category
@@ -55,7 +73,7 @@ const groupedSkills = Object.entries(SKILL_CATEGORIES).map(([category, skillName
 }).filter(group => group.skills.length > 0)
 ---
 
-<Section title="Skills">
+<Section title={title}>
   {
     groupedSkills.map(({ category, skills: categorySkills }) => (
       <div class="skill-category">

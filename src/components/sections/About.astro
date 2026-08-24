@@ -1,11 +1,15 @@
 ---
 import Section from "../Section.astro"
 
-import { basics } from "@cv"
-const { summary } = basics
+interface Props {
+  title: string
+  summary: string
+}
+
+const { title, summary } = Astro.props
 ---
 
-<Section title="About me">
+<Section title={title}>
   <p>
     {summary}
   </p>

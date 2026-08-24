@@ -1,17 +1,21 @@
 ---
-import { basics } from "@cv"
-
 interface Props {
   title: string
+  basics: {
+    image: string
+    summary: string
+    url: string
+  }
+  lang?: "en" | "es"
 }
 
-const { title } = Astro.props
+const { title, basics, lang = "en" } = Astro.props
 
 const { image, summary, url } = basics
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <title>{title}</title>

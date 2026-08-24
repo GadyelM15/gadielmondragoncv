@@ -1,0 +1,246 @@
+{
+  "basics": {
+    "name": "Luis Gadiel Mondragón Sánchez",
+    "label": "Ingeniero en Tecnologías de la Información y Comunicaciones",
+    "image": "/me.png",
+    "email": "gadyelm15@gmail.com",
+    "phone": "+52 2481490875",
+    "url": "https://minimalist-portfolio-json-1.vercel.app",
+    "summary": "Ingeniero en TIC con 5 años de experiencia, actualmente desempeñándome como Ingeniero de Software Senior para Rassini Frenos en Flint, Michigan. Estar a cargo de la arquitectura, diseño, desarrollo e implementación de sistemas de información me ha permitido adquirir experiencia valiosa en gestión de proyectos y personas, liderazgo y desarrollo de software. Destaco por mi capacidad de resolución de problemas y por convertir retos complejos en soluciones prácticas y escalables. Me apasiona el aprendizaje continuo y la aplicación de tecnologías emergentes para impulsar la innovación. Mi experiencia técnica principal incluye React, JavaScript, Kendo UI, Node.js, APIs REST, SQL, OpenEdge 4GL, bases de datos Progress y gestión de QAD-ERP.",
+    "location": {
+      "address": "",
+      "postalCode": "74000",
+      "city": "Puebla",
+      "countryCode": "MX",
+      "region": "México"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "luis-gadiel-mondragon-sanchez-607656186",
+        "url": "https://www.linkedin.com/in/luis-gadiel-mondragon-sanchez-607656186/"
+      },
+      {
+        "network": "GitHub",
+        "username": "GadyelM15",
+        "url": "https://github.com/GadyelM15"
+      },
+      {
+        "network": "X",
+        "username": "GadyelM15",
+        "url": "https://minimalist-portfolio-json-1.vercel.app"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Rassini Frenos",
+      "location": "",
+      "jobType": "Híbrido (MI, EE. UU. y Puebla, MX)",
+      "position": "Ingeniero de Software Senior",
+      "url": "https://www.rassini.com/",
+      "startDate": "2024-03-01",
+      "endDate": null,
+      "summary": "Soporte integral para las operaciones de Rassini Frenos en Flint, Michigan, EE. UU. (remoto y presencial). Desarrollo e implementación del sistema IMS (Inventory Management System), que incrementó la eficiencia de la gestión de inventarios al implementar RFID como nuevo proceso estándar, logrando más del 99% de precisión y reduciendo los tiempos de inventario físico hasta en un 85%. Implementación de monitoreo de datos en tiempo real mediante paneles de control. Diseño web responsive con React, Kendo UI, Apache Echarts, Node.js y Progress OpenEdge 4GL, APIs REST y cargas CIM a QAD-ERP para reportar producción en línea, tiempos muertos, scrap, control de embarques y gestión de inventario, eliminando el 90% de procesos manuales y repetitivos. Colaboración con equipos multidisciplinarios para alinear soluciones con las necesidades del negocio y del usuario. Además, fui responsable de mentorizar a desarrolladores junior y liderar al equipo de desarrollo en ausencia del gerente de software.",
+      "highlights": [
+        "Empleado del mes (2026)",
+        "Lideré iniciativas de desarrollo de liderazgo",
+        "Alcancé hitos clave en el sistema de gestión de inventarios"
+      ]
+    },
+    {
+      "name": "Rassini Frenos",
+      "location": "",
+      "jobType": "Presencial (Puebla, MX)",
+      "position": "Ingeniero de Software Junior",
+      "url": "https://www.rassini.com/",
+      "startDate": "2022-10-04",
+      "endDate": "2024-03-01",
+      "summary": "Depuración, desarrollo y monitoreo de soluciones financieras como reportes, cargas automáticas (interfaces CIM) y navegadores para las áreas correspondientes. Creación e implementación de módulos y submódulos para pagos a proveedores en el portal de proveedores de Rassini. Resolución de tickets por incidentes de software y soporte a sistemas de información de QAD y Rassini. Análisis, desarrollo, implementación y capacitación de software y sistemas para el control de procesos de fundición, maquinado y pintura utilizando React, JavaScript, API REST, OpenEdge 4GL, bases de datos Progress y administración de QAD.",
+      "highlights": [
+        "Calidad de código",
+        "Usabilidad del producto"
+      ]
+    },
+    {
+      "name": "Audi México",
+      "location": "",
+      "jobType": "Presencial (San José Chiapa, MX)",
+      "position": "Practicante de Desarrollo de Software",
+      "url": "https://www.audi.com.mx/",
+      "startDate": "2022-04-01",
+      "endDate": "2022-10-01",
+      "summary": "Creación e implementación de una aplicación web para gestionar el análisis de solicitudes de seguimiento de vehículos Audi Q5 en procesos de producción utilizando Oracle Apex y PL/SQL; este sistema me permitió desarrollar tableros administrativos en Tableau con conexión directa a la base de datos. Se logró una reducción del 50% en el tiempo de análisis de solicitudes de seguimiento y se mejoró la eficiencia del proceso. Además, fui responsable de brindar capacitación y soporte a los usuarios finales del sistema.",
+      "highlights": [
+        "Prácticas concluidas con alto desempeño",
+        "Mejora de procesos"
+      ]
+    }
+  ],
+  "education": [{
+    "institution": "Instituto Tecnológico del Altiplano de Tlaxcala",
+    "url": "http://altiplano.tecnm.mx/",
+    "area": "Ingeniería en Tecnologías de la Información y Comunicaciones",
+    "studyType": "Licenciatura",
+    "startDate": "2018-07-01",
+    "endDate": "2023-01-01",
+    "score": "3.7",
+    "courses": [
+      "Cédula profesional: 13340342"
+    ]
+  }],
+  "certificates": [
+    {
+      "name": "C1 Advanced EF SET Certificate",
+      "date": "2026-07-24",
+      "issuer": "EF SET",
+      "url": "https://cert.efset.org/en/DaW8iQ"
+    },
+    {
+      "name": "Curso Intensivo de Inglés - Houston, Texas",
+      "date": "2025-10-12",
+      "issuer": "International English School",
+      "url": "https://www.ies-houston.com/"
+    },
+    {
+      "name": "React Avanzado",
+      "date": "2024-11-07",
+      "issuer": "Meta",
+      "url": "https://www.coursera.org/account/accomplishments/verify/VY32S3VTNJT6"
+    }
+  ], 
+  "skills": [
+    {
+      "name": "HTML",
+      "level": "Experto",
+      "keywords": [
+        "Desarrollo Web", "Frontend"
+      ]
+    },
+    {
+      "name": "CSS",
+      "level": "Experto",
+      "keywords": [
+        "Desarrollo Web", "Frontend", "Diseño Responsive"
+      ]
+    },
+    {
+      "name": "Tailwind",
+      "level": "Avanzado",
+      "keywords": [
+        "Desarrollo Web", "Frontend", "CSS Framework", "Diseño Responsive"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "level": "Experto",
+      "keywords": [
+        "Desarrollo Web", "Frontend", "Backend", "Fullstack"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "level": "Avanzado",
+      "keywords": [
+        "Desarrollo Web", "Frontend", "Backend", "JavaScript Superset"
+      ]
+    },
+    {
+      "name": "React",
+      "level": "Avanzado",
+      "keywords": [
+        "Desarrollo Web", "Frontend", "JavaScript Library", "UI"
+      ]
+    },
+    {
+      "name": "Node",
+      "level": "Avanzado",
+      "keywords": [
+        "Desarrollo Web", "Backend", "JavaScript", "Servidor"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "Avanzado",
+      "keywords": [
+        "Bases de Datos", "Almacenamiento de Datos", "Consultas"
+      ]
+    },
+    {
+      "name": "OpenEdge4GL",
+      "level": "Avanzado",
+      "keywords": [
+        "Bases de Datos", "Progress", "Almacenamiento de Datos", "Backend"
+      ]
+    },
+    {
+      "name": "Progress",
+      "level": "Avanzado",
+      "keywords": [
+        "Bases de Datos", "Progress", "Almacenamiento de Datos", "Backend"
+      ]
+    },
+    {
+      "name": "QAD",
+      "level": "Avanzado",
+      "keywords": [
+        "Bases de Datos", "Progress", "Almacenamiento de Datos", "Backend"
+      ]
+    },
+    {
+      "name": "Git",
+      "level": "Avanzado",
+      "keywords": [
+        "Control de Versiones", "Colaboración", "Código Fuente"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "level": "Avanzado",
+      "keywords": [
+        "Control de Versiones", "Colaboración", "Código Fuente", "Git"
+      ]
+    },
+    {
+      "name": "TortoiseGit",
+      "level": "Avanzado",
+      "keywords": [
+        "Control de Versiones", "Colaboración", "Código Fuente", "Git"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Español",
+      "fluency": "Nativo"
+    },
+    {
+      "language": "Inglés",
+      "fluency": "Competencia profesional"
+    }
+  ],
+  "interests": [{
+    "name": "Vida salvaje",
+    "keywords": [
+      "Batería",
+      "Viajar"
+    ]
+  }],
+  "references": [{
+    "name": "Mitchell Lowe",
+    "reference": "Referencia…"
+  }],
+  "projects": [
+    {
+      "name": "Mana Coffee Web Page",
+      "isActive": true,
+      "description": "Proyecto para renovar la página web de Mana Coffee, incluyendo un nuevo diseño enfocado en la sección de menú para mejorar la experiencia de usuario e incorporar nuevas funcionalidades.",
+      "highlights": [
+        "Mejor experiencia de usuario",
+        "Diseño moderno"
+      ],
+      "url": "https://manacoffee.vercel.app/",
+      "github": "https://github.com/GadyelM15"
+    }
+  ]
+}

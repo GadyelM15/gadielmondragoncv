@@ -1,0 +1,116 @@
+---
+import Layout from "@/layouts/Layout.astro"
+
+import About from "@/components/sections/About.astro"
+import Education from "@/components/sections/Education.astro"
+import Experience from "@/components/sections/Experience.astro"
+import Hero from "@/components/sections/Hero.astro"
+import Projects from "@/components/sections/Projects.astro"
+import Languages from "@/components/sections/Languages.astro"
+import Skills from "@/components/sections/Skills.astro"
+import KeyboardManager from "@/components/KeyboardManager.astro"
+
+import Certificates from "@/components/sections/Certificates.astro"
+import cvEs from "../../cv_spanish.json"
+import { cvUi } from "@/i18n/cvUi"
+
+const lang = "es"
+const cv = cvEs
+const { basics } = cv
+const { name, label } = basics
+const labels = cvUi[lang]
+const switchHref = "/"
+---
+
+<Layout title={`Portfolio - ${name} - ${label}`} basics={basics} lang={lang}>
+  <a class="language-switch" href={switchHref} aria-label={labels.switchAria}>
+    {labels.switchTo}
+  </a>
+
+  <main id="pdf-content">
+    <Hero basics={cv.basics} labels={labels} />
+    <About summary={cv.basics.summary} title={labels.about} />
+    <Experience work={cv.work} title={labels.experience} presentLabel={labels.present} />
+    <Education education={cv.education} title={labels.education} presentLabel={labels.present} />
+    <Projects projects={cv.projects} title={labels.projects} />
+    <Certificates certificates={cv.certificates} title={labels.certificates} />
+    <Languages languages={cv.languages} title={labels.languages} />
+    <Skills skills={cv.skills} title={labels.skills} categories={labels.skillCategories} />
+  </main>
+
+  <!-- <button id="export-pdf-btn" class="export-btn">Export to PDF</button> -->
+
+  <KeyboardManager
+    basics={cv.basics}
+    toggleLanguageUrl={switchHref}
+    labels={labels}
+  />
+</Layout>
+
+<style>
+  main {
+    padding: 4rem;
+    margin: auto;
+    width: 100%;
+  }
+
+  .language-switch {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #222;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.8rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .language-switch:hover {
+    background: #f3f4f6;
+    border-color: #c8c8c8;
+  }
+
+  .export-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+  }
+
+  .export-btn:hover {
+    background-color: #555;
+  }
+
+  @media (width <= 700px) {
+    main {
+      padding: 2rem;
+      padding-top: 3.5rem;
+    }
+
+    .language-switch {
+      top: 0.75rem;
+      right: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .export-btn {
+      bottom: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>

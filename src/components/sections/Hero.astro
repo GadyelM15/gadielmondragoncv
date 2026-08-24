@@ -1,5 +1,4 @@
 ---
-import { basics } from "@cv"
 import Section from "@/components/Section.astro"
 import Mail from "@/icons/Mail.astro"
 import Phone from "@/icons/Phone.astro"
@@ -9,6 +8,38 @@ import GitHub from "@/icons/GitHub.astro"
 import WorldMap from "@/icons/WorldMap.astro"
 import type { SocialIcon } from "@/types"
 
+interface Profile {
+  network: string
+  username: string
+  url: string
+}
+
+interface Basics {
+  name: string
+  label: string
+  image: string
+  location: {
+    city: string
+    region: string
+  }
+  profiles: Profile[]
+  phone: string
+  email: string
+  url: string
+}
+
+interface Labels {
+  email: string
+  phone: string
+  website: string
+}
+
+interface Props {
+  basics: Basics
+  labels: Labels
+}
+
+const { basics, labels } = Astro.props
 const { name, label, image, location, profiles, phone, email, url } = basics
 const { city, region } = location
 
@@ -18,16 +49,13 @@ const SOCIAL_ICONS: SocialIcon = {
   X,
 }
 
-const linkedInfo = profiles.find(({ network }) => network === "LinkedIn")
-const linkedUrl = linkedInfo?.url
-
 // For print, we want to show the email, phone, LinkedIn URL, and personal website URL (if available) specifing the name for each one, separated by a bullet point. We will filter out any falsy values and join the remaining ones with a bullet point.
 
 const printInfo = [
-  email && `Email: ${email}`,
-  phone && `Phone: ${phone}`,
+  email && `${labels.email}: ${email}`,
+  phone && `${labels.phone}: ${phone}`,
   // linkedUrl && `LinkedIn: ${linkedUrl}`,
-  url && `Website: ${url}`,
+  url && `${labels.website}: ${url}`,
 ].filter(Boolean).join(" • ")
 ---
 
@@ -69,7 +97,7 @@ const printInfo = [
           )
         }
         {
-          profiles.map(({ network, url, username }) => {
+          profiles.map(({ network, url }) => {
             const Icon = SOCIAL_ICONS[network]
 
             return (

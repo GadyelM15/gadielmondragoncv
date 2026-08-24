@@ -1,10 +1,21 @@
 ---
 import Section from "../Section.astro"
-import { languages } from "@cv"
+
+interface LanguageEntry {
+  language: string
+  fluency: string
+}
+
+interface Props {
+  title: string
+  languages: LanguageEntry[]
+}
+
+const { title, languages } = Astro.props
 
 ---
 
-<Section title="Languages">
+<Section title={title}>
   <ul>
     {
       languages.map(({ language, fluency }) => {

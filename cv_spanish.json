@@ -5,7 +5,7 @@
     "image": "/me.png",
     "email": "gadyelm15@gmail.com",
     "phone": "+52 2481490875",
-    "url": "https://minimalist-portfolio-json-1.vercel.app",
+    "url": "https://gadielmondragoncv.vercel.app/",
     "summary": "Ingeniero en TIC con 5 años de experiencia, actualmente desempeñándome como Ingeniero de Software Senior para Rassini Frenos en Flint, Michigan. Estar a cargo de la arquitectura, diseño, desarrollo e implementación de sistemas de información me ha permitido adquirir experiencia valiosa en gestión de proyectos y personas, liderazgo y desarrollo de software. Destaco por mi capacidad de resolución de problemas y por convertir retos complejos en soluciones prácticas y escalables. Me apasiona el aprendizaje continuo y la aplicación de tecnologías emergentes para impulsar la innovación. Mi experiencia técnica principal incluye React, JavaScript, Kendo UI, Node.js, APIs REST, SQL, OpenEdge 4GL, bases de datos Progress y gestión de QAD-ERP.",
     "location": {
       "address": "",
@@ -28,7 +28,7 @@
       {
         "network": "X",
         "username": "GadyelM15",
-        "url": "https://minimalist-portfolio-json-1.vercel.app"
+        "url": "https://gadielmondragoncv.vercel.app/"
       }
     ]
   },
